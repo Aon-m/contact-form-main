@@ -1,52 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+    <meta
+      name="description"
+      content="Frontend Mentor contact form project built with HTML, CSS, and JavaScript."
+    />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Contact form</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <!-- Files -->
+    <link rel="stylesheet" href="./styles/styles.css" />
+    <script defer src="./scripts/main.js" type="module"></script>
 
-  Contact Us
+    <title>Frontend Mentor | Contact form</title>
+  </head>
+  <body>
+    <main>
+      <form class="form">
+        <h1 class="sr-only">Contact Form</h1>
+        <div class="form__content">
+          <fieldset class="form__fieldset">
+            <legend class="form__legend">Contact Us</legend>
+            <div class="flex-mobile-column">
+              <div class="form__field form__field--flex">
+                <label class="form__label" for="first-name">First Name</label>
+                <div class="form__input-wrapper">
+                  <input class="form__input" type="text" id="first-name" />
+                </div>
+                <span class="error__message hidden"
+                  >This field is required</span
+                >
+              </div>
+              <div class="form__field form__field--flex">
+                <label class="form__label" for="last-name">Last Name</label>
+                <div class="form__input-wrapper">
+                  <input class="form__input" type="text" id="last-name" />
+                </div>
+                <span class="error__message hidden"
+                  >This field is required</span
+                >
+              </div>
+            </div>
 
-  First Name
-  This field is required
+            <div class="form__field form__field--flex">
+              <label class="form__label" for="email">Email Address</label>
+              <div class="form__input-wrapper">
+                <input class="form__input" type="text" id="email" />
+              </div>
+              <span class="error__message hidden"
+                >Please enter a valid email address</span
+              >
+            </div>
 
-  Last Name
-  This field is required
+            <div class="form__field form__field--flex">
+              <label class="form__label" for="query-1">
+                <input
+                  class="form__input--radio"
+                  type="radio"
+                  autocomplete
+                  id="query-1"
+                  name="query"
+                  value="general enquiry"
+                />
+                Query Type
+              </label>
+              <label class="form__label" for="query-2">
+                <input
+                  class="form__input--radio"
+                  type="radio"
+                  autocomplete
+                  id="query-2"
+                  name="query"
+                  value="support request"
+                />
+                Support Request
+              </label>
+              <span class="error__message hidden"
+                >Please select a query type</span
+              >
+            </div>
 
-  Email Address
-  Please enter a valid email address
-  This field is required
+            <div class="form__field form__field--flex">
+              <label class="form__label" for="message">Message</label>
+              <div class="form__input-wrapper">
+                <textarea
+                  name="message"
+                  id="message"
+                  class="form__text-area"
+                ></textarea>
+              </div>
+              <span class="error__message hidden">This field is required</span>
+            </div>
 
-  Query Type
-  General Enquiry
-  Support Request
-  Please select a query type
+            <div class="form__field form__field--flex">
+              <input
+                class="form__input--checkbox"
+                type="checkbox"
+                id="consent"
+                name="consent"
+              />
+              <label class="form__label" for="consent"
+                >I consent to being contacted by the team *</label
+              >
+              <span class="error__message hidden"
+                >To submit this form, please consent to being contacted</span
+              >
+            </div>
+          </fieldset>
 
-  Message
-  This field is required
-
-  I consent to being contacted by the team
-  To submit this form, please consent to being contacted
-
-  Submit
-
-  Message Sent!
-  Thanks for completing the form. We'll be in touch soon!
-  
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
-</body>
+          <button type="submit" id="form__submit-btn" class="button button--primary button--rectangle button--wide">
+            Submit
+          </button>
+        </div>
+        <dialog class="dialog">
+          <div class="dialog__content">
+            <h2>Message Sent!</h2>
+            <p>Thanks for completing the form. We'll be in touch soon!</p>
+          </div>
+        </dialog>
+      </form>
+    </main>
+    <footer>
+      <div class="attribution">
+        <p class="attribution__text">
+          Challenge by
+          <a
+            class="attribution__link"
+            href="https://www.frontendmentor.io?ref=challenge"
+            target="_blank"
+            >Frontend Mentor</a
+          >. Coded by
+          <a class="attribution__link" href="https://github.com/Aon-m">Aon</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>

@@ -1,0 +1,11 @@
+.icon {
+  height: auto;
+
+  &--small {
+    width: clamp(0.5rem, calc(0.3rem + 0.3vw), 0.8rem);
+  }
+
+  &--primary {
+    color: var(--color-neutral-0);
+  }
+}

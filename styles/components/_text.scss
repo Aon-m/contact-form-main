@@ -1,0 +1,44 @@
+@font-face {
+  font-family: "Karla";
+  src: url("../../assets/fonts/Karla-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+}
+.text {
+  font-family: "Karla", sans-serif;
+
+  &__description {
+    max-width: 40ch;
+    line-height: 1.5;
+
+    @media screen and (min-width: 40rem) {
+      max-width: 45ch;
+    }
+  }
+
+  &--primary {
+    color: var(--color-neutral-3);
+  }
+  &--secondary {
+    color: var(--color-neutral-4);
+  }
+
+  &--small {
+    font-size: var(--fs-sm);
+  }
+  &--medium {
+    font-size: var(--fs-md);
+  }
+  &--large {
+    font-size: var(--fs-lg);
+  }
+
+  &--regular {
+    font-weight: var(--fw-regular);
+  }
+  &--bold {
+    font-weight: var(--fw-bold);
+  }
+  &--center {
+    text-align: center;
+  }
+}

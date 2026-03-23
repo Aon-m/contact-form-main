@@ -1,0 +1,35 @@
+@use "../abstracts/mixins" as m;
+
+.button {
+  background: transparent;
+  text-decoration: none;
+  border: 0.2rem solid transparent;
+  cursor: pointer;
+  transition: 500ms ease;
+
+  &:hover {
+    transition: 200ms ease;
+  }
+
+  &--primary {
+    background: var(--color-primary);
+    color: var(--color-neutral-0);
+
+    &:hover {
+      background: var(--color-neutral-4);
+    }
+  }
+
+  &--rectangle {
+    border-radius: calc(var(--size-sm) + 1rem);
+    padding-block: calc(var(--size-xs) + 0.3rem);
+
+    @media screen and (min-width: 65rem) {
+      padding-block: calc(var(--size-sm) - 0.5rem);
+    }
+  }
+
+  &--wide {
+    width: 100%;
+  }
+}
