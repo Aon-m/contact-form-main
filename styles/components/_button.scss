@@ -21,7 +21,7 @@
   }
 
   &--rectangle {
-    border-radius: calc(var(--size-sm) + 1rem);
+    border-radius: calc(var(--size-sm) - 1rem);
     padding-block: calc(var(--size-xs) + 0.3rem);
 
     @media screen and (min-width: 65rem) {

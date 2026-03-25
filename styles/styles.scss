@@ -22,9 +22,7 @@ body {
 }
 
 main {
-  @media screen and (min-width: 60rem) {
-    margin-block: auto;
-  }
+  margin-block: var(--size-md);
 }
 
 footer {

@@ -28,21 +28,31 @@
         <h1 class="sr-only">Contact Form</h1>
         <div class="form__content">
           <fieldset class="form__fieldset">
-            <legend class="form__legend">Contact Us</legend>
+            <legend class="form__legend text text--large text--bold">
+              Contact Us
+            </legend>
             <div class="flex-mobile-column">
-              <div class="form__field form__field--flex">
+              <div class="form__field flex-column">
                 <label class="form__label" for="first-name">First Name</label>
                 <div class="form__input-wrapper">
-                  <input class="form__input" type="text" id="first-name" />
+                  <input
+                    class="form__input form__input--text"
+                    type="text"
+                    id="first-name"
+                  />
                 </div>
                 <span class="error__message hidden"
                   >This field is required</span
                 >
               </div>
-              <div class="form__field form__field--flex">
+              <div class="form__field flex-column">
                 <label class="form__label" for="last-name">Last Name</label>
                 <div class="form__input-wrapper">
-                  <input class="form__input" type="text" id="last-name" />
+                  <input
+                    class="form__input form__input--text"
+                    type="text"
+                    id="last-name"
+                  />
                 </div>
                 <span class="error__message hidden"
                   >This field is required</span
@@ -50,45 +60,50 @@
               </div>
             </div>
 
-            <div class="form__field form__field--flex">
+            <div class="form__field flex-column">
               <label class="form__label" for="email">Email Address</label>
               <div class="form__input-wrapper">
-                <input class="form__input" type="text" id="email" />
+                <input
+                  class="form__input form__input--email"
+                  type="email"
+                  id="email"
+                />
               </div>
               <span class="error__message hidden"
                 >Please enter a valid email address</span
               >
             </div>
 
-            <div class="form__field form__field--flex">
-              <label class="form__label" for="query-1">
-                <input
-                  class="form__input--radio"
-                  type="radio"
-                  autocomplete
-                  id="query-1"
-                  name="query"
-                  value="general enquiry"
-                />
-                Query Type
-              </label>
-              <label class="form__label" for="query-2">
-                <input
-                  class="form__input--radio"
-                  type="radio"
-                  autocomplete
-                  id="query-2"
-                  name="query"
-                  value="support request"
-                />
-                Support Request
-              </label>
+            <div class="form__field flex-column">
+              <label class="form__label">Query type</label>
+              <div class="flex-mobile-column">
+                <label class="form__label form__label--radio" for="query-1">
+                  <input
+                    type="radio"
+                    autocomplete
+                    id="query-1"
+                    name="query"
+                    value="general enquiry"
+                  />
+                  General enquiry
+                </label>
+                <label class="form__label form__label--radio" for="query-2">
+                  <input
+                    type="radio"
+                    autocomplete
+                    id="query-2"
+                    name="query"
+                    value="support request"
+                  />
+                  Support Request
+                </label>
+              </div>
               <span class="error__message hidden"
                 >Please select a query type</span
               >
             </div>
 
-            <div class="form__field form__field--flex">
+            <div class="form__field flex-column">
               <label class="form__label" for="message">Message</label>
               <div class="form__input-wrapper">
                 <textarea
@@ -100,7 +115,7 @@
               <span class="error__message hidden">This field is required</span>
             </div>
 
-            <div class="form__field form__field--flex">
+            <div class="form__field flex-row">
               <input
                 class="form__input--checkbox"
                 type="checkbox"
@@ -116,7 +131,11 @@
             </div>
           </fieldset>
 
-          <button type="submit" id="form__submit-btn" class="button button--primary button--rectangle button--wide">
+          <button
+            type="submit"
+            id="form__submit-btn"
+            class="button button--primary button--rectangle button--wide"
+          >
             Submit
           </button>
         </div>

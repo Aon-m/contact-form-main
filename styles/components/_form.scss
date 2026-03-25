@@ -7,19 +7,25 @@
   border-radius: var(--size-sm);
   padding: var(--size-sm);
   gap: var(--size-sm);
+
+  @media screen and (min-width: 60rem) {
+    width: clamp(30rem, calc(30rem + 0.5vw), 40rem)
+  }
   position: relative;
 
   &__field {
-    width: 100%;
-
-    &--flex {
-      @include m.flex(column, flex-start);
-      gap: var(--size-xs);
-    }
+    gap: var(--size-xs);
+    margin-block-end: var(--size-sm);
   }
 
   &__fieldset {
+    @include m.flex(column, unset);
     border: none;
+    width: 100%;
+  }
+
+  &__legend {
+    margin-block-end: calc(var(--size-md) - 1rem);
   }
 
   &__content {
@@ -43,38 +49,56 @@
   }
 
   &__input {
-    width: 100%;
-    border-radius: calc(var(--size-sm) - 1rem);
+    border-radius: calc(var(--size-xs) - 0.2rem);
     background-color: var(--color-neutral-0);
     color: var(--color-neutral-5);
-    border: 0.2rem solid var(--color-neutral-3);
+    border: 0.1rem solid var(--color-neutral-3);
+    height: clamp(2rem, calc(2rem + 0.5vw), 2.5rem);
+    padding-inline-start: var(--size-xs);
 
     &::placeholder {
       color: var(--color-neutral-3);
     }
 
     &:focus {
-      outline: 0.2rem solid var(--color-primary);
+      outline: 0.1rem solid var(--color-primary);
     }
 
     &:hover {
-      outline: 0.2rem solid var(--color-primary);
+      outline: 0.1rem solid var(--color-primary);
       cursor: pointer;
     }
-    &--button {
-      display: none;
+
+    &--text {
+      width: 100%;
+    }
+
+    &--email {
+      width: 100%;
     }
   }
 
   &__text-area {
     width: 100%;
-    height: var(--size-lg);
+    height: calc(var(--size-lg) + 1.5rem);
     border-radius: var(--size-xs);
+    padding: var(--size-xs);
   }
 
   &__label {
-    grid-column: 1 / -1;
-    @include m.flex(row, center, space-between);
-    width: 100%;
+    &--radio {
+      cursor: pointer;
+      @include m.flex(row, center, flex-start);
+      gap: var(--size-xs);
+      padding-inline: calc(var(--size-xs) + 0.5rem);
+      border-radius: calc(var(--size-xs) - 0.2rem);
+      border: 0.1rem solid var(--color-neutral-3);
+      height: clamp(2rem, calc(2rem + 0.5vw), 2.5rem);
+      width: 100%;
+
+      @media screen and (min-width: 40rem) {
+        width: 50%;
+      }
+    }
   }
 }
