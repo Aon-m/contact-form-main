@@ -2,20 +2,14 @@ import FormView from "./form-view.js";
 
 class FormController {
   constructor() {
-    this.rating = 0;
     this.view = new FormView();
-    this.buttons = document.querySelectorAll(".form__radio");
     this.form = document.querySelector("form");
     this.dialog = document.querySelector("dialog");
+    this.inputs = document.querySelectorAll("[data-form]");
     this.onClick();
   }
 
   onClick() {
-    this.buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        this.select(btn);
-      });
-    });
     this.form.addEventListener("submit", (e) => {
       e.preventDefault();
 
@@ -27,12 +21,9 @@ class FormController {
         this.clear();
       }
     });
-  }
-
-  select(button) {
-    this.view.fixedError();
-    this.view.select(button);
-    this.rating = Number(button.textContent.trim());
+    this.inputs.forEach((input) => {
+      input.addEventListener("click", () => this.clear());
+    });
   }
 
   open() {
@@ -45,28 +36,50 @@ class FormController {
 
   submit() {
     if (!this.validation()) return;
-
-    const rating = Number(this.rating);
-
-    this.view.push(rating);
-
     this.open();
+    this.clear();
+    this.form.reset();
   }
 
   clear() {
-    this.view.fixedError();
-    this.view.deselect();
-    this.rating = 0;
+    this.view.fixAllError();
   }
 
   validation() {
-    switch (true) {
-      case this.rating === 0:
-        this.view.error();
-        return false;
+    let isValid = true;
+
+    this.inputs.forEach((input) => {
+      if (input.type === "radio" || input.type === "checkbox") return;
+
+      const valid = input.value.trim().length > 0;
+
+      if (!valid) {
+        this.view.error(input.name, true);
+        isValid = false;
+      } else {
+        this.view.fixError(input.name, false);
+      }
+    });
+
+    const radioChecked = document.querySelector('input[name="query"]:checked');
+
+    if (!radioChecked) {
+      this.view.error("query", true);
+      isValid = false;
+    } else {
+      this.view.fixError("query", false);
     }
 
-    return true;
+    const consent = document.querySelector('input[name="consent"]');
+
+    if (!consent.checked) {
+      this.view.error("consent", true);
+      isValid = false;
+    } else {
+      this.view.fixError("consent", false);
+    }
+
+    return isValid;
   }
 }
 

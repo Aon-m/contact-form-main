@@ -9,13 +9,14 @@
   gap: var(--size-sm);
 
   @media screen and (min-width: 60rem) {
-    width: clamp(30rem, calc(30rem + 0.5vw), 40rem)
+    width: clamp(30rem, calc(30rem + 0.5vw), 40rem);
   }
   position: relative;
 
   &__field {
     gap: var(--size-xs);
-    margin-block-end: var(--size-sm);
+    width: 100%;
+    margin-block-end: calc(var(--size-xs) + 0.5rem);
   }
 
   &__fieldset {
@@ -41,6 +42,10 @@
     width: 100%;
     gap: 0.5rem;
     position: relative;
+  }
+
+  &__unit {
+    color: var(--color-primary);
   }
 
   &__input-wrapper {
@@ -82,6 +87,7 @@
     width: 100%;
     height: calc(var(--size-lg) + 1.5rem);
     border-radius: var(--size-xs);
+    border: 0.1rem solid var(--color-neutral-3);
     padding: var(--size-xs);
   }
 

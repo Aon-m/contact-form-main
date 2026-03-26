@@ -2,7 +2,7 @@
   height: auto;
 
   &--small {
-    width: clamp(0.5rem, calc(0.3rem + 0.3vw), 0.8rem);
+    width: clamp(1rem, calc(0.5rem + 0.5vw), 1.5rem);
   }
 
   &--primary {

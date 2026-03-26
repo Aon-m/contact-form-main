@@ -1,12 +1,12 @@
 export default class FormView {
   constructor() {
-    this.message = document.querySelector(".error__message");
-    this.buttons = document.querySelectorAll(".form__radio");
+    this.messages = document.querySelectorAll("[data-error]");
+    this.inputs = document.querySelectorAll("[data-form]");
     this.rated = document.querySelector("#rated");
   }
 
   select(button) {
-    this.buttons.forEach((btn) => {
+    this.inputs.forEach((btn) => {
       btn.classList.remove("button--selected");
       btn.setAttribute("aria-checked", "false");
     });
@@ -16,7 +16,7 @@ export default class FormView {
   }
 
   deselect() {
-    this.buttons.forEach((btn) => {
+    this.inputs.forEach((btn) => {
       btn.classList.remove("button--selected");
       btn.setAttribute("aria-checked", "false");
     });
@@ -26,19 +26,34 @@ export default class FormView {
     this.rated.textContent = rating;
   }
 
-  error() {
-    this.buttons.forEach((btn) => {
-      btn.classList.add("error");
-      btn.classList.add("error__input");
-    });
-    this.message.classList.remove("hidden");
+  error(name, invalid) {
+    if (!invalid) return false;
+
+    const input = document.querySelectorAll(`[name="${name}"]`);
+    const message = document.querySelectorAll(`[data-error="${name}"]`);
+
+    if (!input || !message) return false;
+
+    input.forEach((i) => i.classList.add("error__input"));
+    message.forEach((m) => m.classList.remove("hidden"));
+
+    return true;
   }
 
-  fixedError() {
-    this.buttons.forEach((btn) => {
-      btn.classList.remove("error");
-      btn.classList.remove("error__input");
-    });
-    this.message.classList.add("hidden");
+  fixError(name, invalid) {
+    if (invalid) return false;
+
+    const input = document.querySelectorAll(`[name="${name}"]`);
+    const message = document.querySelectorAll(`[data-error="${name}"]`);
+
+    if (!input || !message) return false;
+
+    input.forEach((i) => i.classList.remove("error__input"));
+    message.forEach((m) => m.classList.add("hidden"));
+  }
+
+  fixAllError() {
+    this.inputs.forEach((input) => input.classList.remove("error__input"));
+    this.messages.forEach((message) => message.classList.add("hidden"));
   }
 }
