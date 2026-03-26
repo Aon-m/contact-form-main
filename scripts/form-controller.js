@@ -39,6 +39,10 @@ class FormController {
     this.open();
     this.clear();
     this.form.reset();
+
+    setTimeout(() => {
+      this.close();
+    }, 3000);
   }
 
   clear() {
