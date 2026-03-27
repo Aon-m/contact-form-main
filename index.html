@@ -105,11 +105,13 @@
                   <input
                     data-form
                     type="radio"
+                    class="form__input--radio"
                     autocomplete
                     id="query-1"
                     name="query"
                     value="general enquiry"
                   />
+                  <span class="form__input--radio-icon"></span>
                   General enquiry
                 </label>
                 <label
@@ -119,11 +121,13 @@
                   <input
                     data-form
                     type="radio"
+                    class="form__input--radio"
                     autocomplete
                     id="query-2"
                     name="query"
                     value="support request"
                   />
+                  <span class="form__input--radio-icon"></span>
                   Support Request
                 </label>
               </div>
@@ -152,6 +156,10 @@
             </div>
 
             <div class="form__field flex-row">
+              <label
+                class="form__label text text--small text--regular"
+                for="consent"
+                >
               <input
                 data-form
                 class="form__input--checkbox"
@@ -159,10 +167,8 @@
                 id="consent"
                 name="consent"
               />
-              <label
-                class="form__label text text--small text--regular"
-                for="consent"
-                >I consent to being contacted by the team
+              <span class="form__input--checkbox-icon"></span>
+                I consent to being contacted by the team
                 <span class="form__unit">*</span></label
               >
             </div>
@@ -180,7 +186,7 @@
           </button>
         </div>
       </form>
-      <dialog class="dialog" open>
+      <dialog class="dialog">
         <div class="dialog__content">
           <h2 class="dialog__title text text--medium text--bold">
             <svg
